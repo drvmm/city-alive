@@ -10,16 +10,12 @@ import java.util.function.Function;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
-import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.World;
-import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
-import org.bukkit.util.RayTraceResult;
-import org.bukkit.util.Vector;
 import org.jspecify.annotations.Nullable;
 
 /** Suit le staff pendant qu'il marche, pour que les passants reprennent ses pas. Montre aussi les chemins connus. */
@@ -171,7 +167,7 @@ public final class PathRecorder {
         if (last != null && last.horizontalDistance(here) < SPACING || player.isFlying() || player.isInsideVehicle()) {
             return;
         }
-        Double ground = ground(feet);
+        Double ground = Ground.under(feet);
         if (ground == null) {
             return;
         }
@@ -189,13 +185,6 @@ public final class PathRecorder {
         trail.points.add(measured(trail.world, point, directionX, directionZ));
     }
 
-    /** La hauteur du sol sous un joueur, même s'il saute. */
-    private static @Nullable Double ground(Location feet) {
-        Location above = feet.clone().add(0, 0.2, 0);
-        RayTraceResult hit = feet.getWorld().rayTraceBlocks(above, new Vector(0, -1, 0), 1.8, FluidCollisionMode.NEVER, true);
-        return hit == null ? null : hit.getHitPosition().getY();
-    }
-
     /** Le même point avec sa place libre des deux côtés : on doit pouvoir y poser les pieds et y tenir debout. */
     private static PathPoint measured(World world, PathPoint point, double directionX, double directionZ) {
         double length = Math.hypot(directionX, directionZ);
@@ -205,21 +194,13 @@ public final class PathRecorder {
         for (double reach = 0.5; reach <= WIDEST; reach += 0.5) {
             // Une demi-largeur d'épaule en plus : le passant ne frôle pas les murs.
             double far = reach + 0.3;
-            if (!walkable(world, point.x() + sideX * far, point.y(), point.z() + sideZ * far)
-                    || !walkable(world, point.x() - sideX * far, point.y(), point.z() - sideZ * far)) {
+            if (!Ground.walkable(world, point.x() + sideX * far, point.y(), point.z() + sideZ * far)
+                    || !Ground.walkable(world, point.x() - sideX * far, point.y(), point.z() - sideZ * far)) {
                 break;
             }
             free = reach;
         }
         return new PathPoint(point.x(), point.y(), point.z(), free);
-    }
-
-    private static boolean walkable(World world, double x, double ground, double z) {
-        Location spot = new Location(world, x, ground + 0.1, z);
-        Block feet = spot.getBlock();
-        Double floor = ground(spot);
-        return feet.isPassable() && !feet.isLiquid() && spot.clone().add(0, 1, 0).getBlock().isPassable()
-                && floor != null && Math.abs(floor - ground) < 0.3;
     }
 
     private static void draw(Player player, List<PathPoint> points) {

@@ -45,6 +45,7 @@ class SettingsTest {
         assertEquals(List.of(), warnings);
         assertFalse(settings.players().enabled());
         assertTrue(settings.npcs().discreet());
+        assertTrue(settings.npcs().collision());
         assertTrue(settings.npcs().shownByDefault());
         assertTrue(settings.npcs().walkDistance() < settings.npcs().spawnDistance());
         assertTrue(settings.npcs().spawnDistance() < settings.npcs().despawnDistance());

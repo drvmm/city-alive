@@ -127,6 +127,13 @@ final class Talk {
         folded = true;
     }
 
+    /** La bulle suit celui qui parle quand il s'écarte pour laisser passer quelqu'un. */
+    void follow(Citizen speaker) {
+        if (current != null && current.speaker() == speaker) {
+            speaker.balloon().follow(readers.keySet(), speaker.x(), speaker.z());
+        }
+    }
+
     private void closeBubble() {
         if (current != null) {
             Balloon balloon = current.speaker().balloon();

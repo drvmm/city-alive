@@ -37,6 +37,7 @@ public record Settings(
             int maxPerPlayer,
             int checkInterval,
             double minTps,
+            boolean collision,
             boolean showNames,
             boolean shownByDefault
     ) {
@@ -121,6 +122,7 @@ public record Settings(
                         read.integer("npcs.max-per-player", 0, 200),
                         read.integer("npcs.check-interval", 5, 200),
                         read.number("npcs.min-tps", 0, 20),
+                        config.getBoolean("npcs.collision"),
                         config.getBoolean("npcs.show-names"),
                         config.getBoolean("npcs.shown-by-default")),
                 new Movement(

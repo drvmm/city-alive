@@ -31,8 +31,10 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Puppet {
 
+    /** Ticks que met le jeu à faire glisser un personnage d'une position à l'autre ; ensuite, il s'arrête. */
+    public static final int GLIDE = 2;
     /** Précision des déplacements dans le protocole : 1/4096 de bloc. */
-    private static final double UNITS = 4096;
+    static final double UNITS = 4096;
 
     private final UUID uuid = UUID.randomUUID();
     /** Jamais ajouté au monde : il sert à fabriquer les paquets qui demandent une entité. */
@@ -97,33 +99,29 @@ public final class Puppet {
         viewer.add(new ClientboundRemoveEntitiesPacket(id));
     }
 
-    /** Avance d'un pas, le regard dans la direction de la marche. */
-    public void walk(Iterable<? extends Outbox> viewers, double x, double y, double z, float yaw) {
+    /**
+     * Va là et regarde là, le temps d'un pas ; n'envoie rien si rien ne change. Le jeu tourne le corps de lui-même,
+     * dans le sens de la marche ou pour suivre la tête.
+     */
+    public void move(Iterable<? extends Outbox> viewers, double x, double y, double z, float yaw, float pitch) {
         long nextX = Math.round(x * UNITS);
         long nextY = Math.round(y * UNITS);
         long nextZ = Math.round(z * UNITS);
+        byte turned = Mth.packDegrees(yaw);
+        byte tilted = Mth.packDegrees(pitch);
+        boolean moves = nextX != this.x || nextY != this.y || nextZ != this.z;
+        boolean turns = turned != this.yaw || tilted != this.pitch;
         VecDelta step = new VecDelta.Linear((short) (nextX - this.x), (short) (nextY - this.y), (short) (nextZ - this.z));
         this.x = nextX;
         this.y = nextY;
         this.z = nextZ;
-        byte turned = Mth.packDegrees(yaw);
-        if (turned == this.yaw && pitch == 0) {
+        this.yaw = turned;
+        this.pitch = tilted;
+        if (moves && turns) {
+            send(viewers, new ClientboundMoveEntityPacket.PosRot(id, step, turned, tilted, true));
+        } else if (moves) {
             send(viewers, new ClientboundMoveEntityPacket.Pos(id, step, true));
-        } else {
-            this.yaw = turned;
-            pitch = 0;
-            send(viewers, new ClientboundMoveEntityPacket.PosRot(id, step, this.yaw, pitch, true));
-        }
-        turnHead(viewers, turned);
-    }
-
-    /** Tourne la tête sans bouger ; le jeu fait suivre le corps de lui-même si elle tourne beaucoup. */
-    public void face(Iterable<? extends Outbox> viewers, float yaw, float pitch) {
-        byte turned = Mth.packDegrees(yaw);
-        byte tilted = Mth.packDegrees(pitch);
-        if (turned != this.yaw || tilted != this.pitch) {
-            this.yaw = turned;
-            this.pitch = tilted;
+        } else if (turns) {
             send(viewers, new ClientboundMoveEntityPacket.Rot(id, turned, tilted, true));
         }
         turnHead(viewers, turned);

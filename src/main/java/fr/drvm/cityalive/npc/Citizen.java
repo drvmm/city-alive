@@ -10,6 +10,7 @@ import java.util.random.RandomGenerator;
 
 import fr.drvm.cityalive.city.Place;
 import fr.drvm.cityalive.config.Settings;
+import fr.drvm.cityalive.path.Ground;
 import fr.drvm.cityalive.path.PathNode;
 import fr.drvm.cityalive.path.Spot;
 import fr.drvm.cityalive.path.Walker;
@@ -27,9 +28,9 @@ final class Citizen {
     /** Un joueur ou un passant plus proche attire son regard. */
     private static final double CURIOSITY = 5;
     private static final double EYES = 1.62;
+    private static final double HEIGHT = 1.8;
     /** Il s'arrête devant un joueur à cette distance, et attend ce nombre de ticks qu'on lui cède le passage. */
     private static final double COURTESY = 1.7;
-    private static final double OVERLAP = 0.6;
     private static final int PATIENCE = 80;
     private static final double PAUSE_WITHIN = 6;
 
@@ -46,7 +47,10 @@ final class Citizen {
     private final NpcDefinition npc;
     private final World world;
     private final Puppet puppet;
+    /** Le chemin qu'il suit, ou son poste ; il s'en écarte un peu pour laisser passer. */
     private final Walker walker;
+    private final Sidestep sidestep = new Sidestep();
+    private final Gaze gaze = new Gaze();
     private final RandomGenerator random;
     private final Settings settings;
     private final double stride;
@@ -69,6 +73,9 @@ final class Citizen {
     private int nextGlance;
     private boolean waiting;
     private int patientUntil;
+    /** Son prochain pas sur sa route, ou 0 s'il reste sur place. */
+    private double strideX;
+    private double strideZ;
 
     private @Nullable Talk talk;
     private int chatAgainAt;
@@ -129,7 +136,8 @@ final class Citizen {
     }
 
     private void appear() {
-        puppet.place(walker.x(), walker.y(), walker.z(), walker.yaw());
+        gaze.start(walker.yaw());
+        puppet.place(x(), y(), z(), gaze.yaw());
     }
 
     NpcDefinition npc() {
@@ -141,7 +149,7 @@ final class Citizen {
     }
 
     double x() {
-        return walker.x();
+        return walker.x() + sidestep.x();
     }
 
     double y() {
@@ -149,7 +157,7 @@ final class Citizen {
     }
 
     double z() {
-        return walker.z();
+        return walker.z() + sidestep.z();
     }
 
     List<Visitor> viewers() {
@@ -191,14 +199,16 @@ final class Citizen {
      *
      * @param entering vrai s'il entre en scène à l'instant, là où personne ne peut le voir
      */
-    void meet(Collection<Visitor> visitors, Backstage backstage, boolean entering, Ghosts ghosts, int now) {
+    void meet(Collection<Visitor> visitors, Backstage backstage, boolean entering, @Nullable Ghosts ghosts, int now) {
         Settings.Npcs distances = settings.npcs();
         boolean watched = false;
         for (Visitor visitor : visitors) {
             double distance = visitor.distanceSquared(x(), y(), z());
             if (distance <= visitor.sight() * visitor.sight()) {
                 if (!viewers.contains(visitor) && (entering || backstage.hidesFrom(visitor, x(), y(), z()))) {
-                    ghosts.welcome(visitor, puppet);
+                    if (ghosts != null) {
+                        ghosts.welcome(visitor, puppet);
+                    }
                     puppet.show(visitor);
                     viewers.add(visitor);
                 }
@@ -213,6 +223,8 @@ final class Citizen {
         boolean walks = watched || expected() && !viewers.isEmpty();
         if (awake && !walks) {
             asleepSince = now;
+            strideX = 0;
+            strideZ = 0;
         }
         awake = walks;
     }
@@ -252,18 +264,32 @@ final class Citizen {
         pace = Pace.TRAVELLING;
     }
 
-    /** La vie d'un passant pendant {@link Crowd#STEP} ticks. */
-    void live(int now) {
-        if (talk != null) {
-            return;
-        }
-        if (pace == Pace.STANDING || now < pausedUntil) {
+    /**
+     * La vie d'un passant pendant {@link Crowd#STEP} ticks.
+     *
+     * @param others les passants, lui compris, qu'il ne doit pas traverser
+     */
+    void live(int now, List<Citizen> others) {
+        boolean walking = talk == null && pace != Pace.STANDING && now >= pausedUntil;
+        if (talk == null && !walking) {
             lookAround(now);
-            return;
         }
-        if (givesWay(now)) {
-            return;
+        if (settings.npcs().collision()) {
+            makeRoom(others, walking);
         }
+        if (talk != null) {
+            talk.follow(this);
+        } else if (walking && !givesWay(now)) {
+            gaze.toward(walker.yaw(), 0);
+            if (!gaze.turnsBackOn(walker.yaw())) {
+                walk(now);
+            }
+        }
+        gaze.turn();
+        puppet.move(viewers, x(), y(), z(), gaze.yaw(), gaze.pitch());
+    }
+
+    private void walk(int now) {
         double left = walker.advance(stride);
         if (walker.arrived()) {
             arrive(left);
@@ -272,7 +298,41 @@ final class Citizen {
         if (beforePause <= 0) {
             pause(now);
         }
-        puppet.walk(viewers, x(), y(), z(), walker.yaw());
+    }
+
+    /** S'écarte de ceux qui le touchent ou vont le heurter et, s'il marche, de ceux sur son chemin. */
+    private void makeRoom(List<Citizen> others, boolean walking) {
+        double yaw = Math.toRadians(walker.yaw());
+        double walkX = walking ? -Math.sin(yaw) : 0;
+        double walkZ = walking ? Math.cos(yaw) : 0;
+        strideX = walkX * stride;
+        strideZ = walkZ * stride;
+        double x = x();
+        double z = z();
+        for (Visitor visitor : viewers) {
+            double awayX = visitor.x() - x;
+            double awayZ = visitor.z() - z;
+            if (Sidestep.near(awayX, awayZ) && visitor.noticeable() && Math.abs(visitor.y() - y()) < HEIGHT) {
+                sidestep.avoid(awayX, awayZ, walkX, walkZ);
+                sidestep.letPass(awayX, awayZ, strideX - visitor.strideX(), strideZ - visitor.strideZ());
+            }
+        }
+        for (Citizen other : others) {
+            double awayX = other.x() - x;
+            double awayZ = other.z() - z;
+            if (Sidestep.near(awayX, awayZ) && other != this && Math.abs(other.y() - y()) < HEIGHT) {
+                sidestep.avoid(awayX, awayZ, walkX, walkZ);
+                if (walking && other.walks()) {
+                    // À un carrefour, regarder devant soi ne suffit pas : l'autre arrive de côté.
+                    sidestep.letPass(awayX, awayZ, strideX - other.strideX, strideZ - other.strideZ);
+                }
+            }
+        }
+        sidestep.step((asideX, asideZ) -> Ground.walkable(world, walker.x() + asideX, y(), walker.z() + asideZ));
+    }
+
+    private boolean walks() {
+        return strideX != 0 || strideZ != 0;
     }
 
     /** S'arrête devant quelqu'un plutôt que de lui passer au travers, mais pas indéfiniment. */
@@ -290,13 +350,17 @@ final class Citizen {
         return now < patientUntil;
     }
 
-    /** Quelqu'un devant ; celui qui est déjà sur le passant ne le retient pas, sinon ils resteraient l'un dans l'autre. */
+    /** Celui qu'il heurterait ; s'ils sont déjà l'un dans l'autre il avance, sinon ils y resteraient. */
     private @Nullable Visitor inTheWay() {
+        double yaw = Math.toRadians(walker.yaw());
+        double walkX = -Math.sin(yaw);
+        double walkZ = Math.cos(yaw);
         for (Visitor visitor : viewers) {
             double distance = visitor.distanceSquared(x(), y(), z());
-            if (visitor.noticeable() && distance < COURTESY * COURTESY && distance > OVERLAP * OVERLAP) {
-                double yaw = Math.toRadians(walker.yaw());
-                if ((visitor.x() - x()) * -Math.sin(yaw) + (visitor.z() - z()) * Math.cos(yaw) > 0) {
+            if (visitor.noticeable() && distance < COURTESY * COURTESY && distance > Sidestep.WIDTH * Sidestep.WIDTH) {
+                double awayX = visitor.x() - x();
+                double awayZ = visitor.z() - z();
+                if (awayX * walkX + awayZ * walkZ > 0 && Math.abs(awayZ * walkX - awayX * walkZ) < Sidestep.WIDTH) {
                     return visitor;
                 }
             }
@@ -354,7 +418,7 @@ final class Citizen {
                 return;
             }
         }
-        puppet.face(viewers, walker.yaw() + random.nextInt(-45, 46), random.nextInt(-8, 9));
+        gaze.toward(walker.yaw() + random.nextInt(-45, 46), random.nextInt(-8, 9));
     }
 
     void lookAt(Visitor visitor) {
@@ -370,7 +434,7 @@ final class Citizen {
         double dz = targetZ - z();
         float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
         float pitch = (float) -Math.toDegrees(Math.atan2(targetY - y() - EYES, Math.hypot(dx, dz)));
-        puppet.face(viewers, yaw, pitch);
+        gaze.toward(yaw, pitch);
     }
 
     Balloon balloon() {

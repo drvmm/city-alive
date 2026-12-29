@@ -22,6 +22,9 @@ npcs:
   check-interval: 20
   # Sous ce nombre de TPS, les passants se figent pour laisser la place au reste. 0 : jamais.
   min-tps: 18
+  # On se bouscule comme entre joueurs, et les passants s'écartent pour se croiser ou contourner quelqu'un.
+  # false : on leur passe au travers.
+  collision: true
   # Leur nom au-dessus de la tête.
   show-names: true
   # Chacun affiche ou masque les passants pour soi avec /rp. Tant qu'il n'a rien choisi : true, affichés ; false, masqués.

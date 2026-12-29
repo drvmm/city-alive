@@ -9,8 +9,9 @@ import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.scores.Team;
 
 /**
- * L'équipe des passants : on les traverse sans être poussé. Elle n'existe que chez les joueurs, le tableau
- * des scores du serveur n'en sait rien.
+ * L'équipe des passants que l'on traverse sans être poussé, quand les collisions sont désactivées : hors de toute
+ * équipe, le jeu les fait se bousculer de lui-même. Elle n'existe que chez les joueurs, le tableau des scores du
+ * serveur n'en sait rien.
  */
 public final class Ghosts {
 

@@ -2,6 +2,12 @@
 
 The release workflow publishes the section of a version as its release notes.
 
+## 1.1.0 (2026-12-29)
+
+- **Smooth walking.** Townsfolk no longer stop for a split second between two steps, and they turn their head and body gradually.
+- **Collisions.** You no longer walk through them: the game pushes you gently aside, and they step out of the way when you run at them. They walk around players who block their path, and around each other, crossroads included. A speech bubble follows the one who speaks.
+- New option `npcs.collision`, on by default. Existing configurations get it without any change; set it to `false` to walk through them as before.
+
 ## 1.0.0 (2026-12-29)
 
 First release, for Paper 26.3 and Java 25.

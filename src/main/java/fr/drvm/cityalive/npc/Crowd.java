@@ -17,6 +17,7 @@ import fr.drvm.cityalive.config.Settings;
 import fr.drvm.cityalive.path.PathNetwork;
 import fr.drvm.cityalive.rumor.Gossip;
 import fr.drvm.cityalive.skin.Skin;
+import fr.drvm.cityalive.protocol.Puppet;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -32,10 +33,10 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Crowd {
 
-    /** Ticks entre deux pas : le temps que met le jeu à faire glisser un personnage d'une position à l'autre. */
-    static final int STEP = 3;
-    /** Les passants cherchent à qui parler un pas sur quatre. */
-    private static final int LISTENING = 4;
+    /** Ticks entre deux pas. Plus espacés que leur glissement à l'écran, la marche paraîtrait saccadée. */
+    static final int STEP = Puppet.GLIDE;
+    /** Les passants cherchent à qui parler un pas sur six. */
+    private static final int LISTENING = 6;
 
     private record Presence(Citizen citizen, District district) {
     }

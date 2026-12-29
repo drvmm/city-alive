@@ -12,8 +12,10 @@ import net.kyori.adventure.text.format.TextColor;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
+import net.minecraft.network.protocol.game.ClientboundMoveEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket;
 import net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket;
+import net.minecraft.network.protocol.game.VecDelta;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.phys.Vec3;
@@ -41,6 +43,9 @@ public final class Balloon {
 
     private final List<Part> parts;
     private final int[] ids;
+    /** Où elle est chez ceux qui la lisent, dans l'unité des déplacements. */
+    private long x;
+    private long z;
 
     public Balloon(World world) {
         Location nowhere = new Location(world, 0, 0, 0);
@@ -55,6 +60,7 @@ public final class Balloon {
             // Zéro ne serait pas envoyé, et la bulle apparaîtrait dépliée.
             model.setInterpolationDelay(1);
             model.setInterpolationDuration(UNFOLDING);
+            model.setTeleportDuration(Puppet.GLIDE);
             return new Part(model, UUID.randomUUID());
         }).toList();
         ids = parts.stream().mapToInt(part -> part.model().getEntityId()).toArray();
@@ -94,7 +100,26 @@ public final class Balloon {
     }
 
     public Opening open(double x, double y, double z, BubbleShape shape, TextColor background, TextColor text) {
+        this.x = Math.round(x * Puppet.UNITS);
+        this.z = Math.round(z * Puppet.UNITS);
         return new Opening(x, y, z, shape, background, text);
+    }
+
+    /** Glisse jusque-là, sans rien envoyer si elle y est déjà. */
+    public void follow(Iterable<? extends Outbox> readers, double x, double z) {
+        long nextX = Math.round(x * Puppet.UNITS);
+        long nextZ = Math.round(z * Puppet.UNITS);
+        if (nextX == this.x && nextZ == this.z) {
+            return;
+        }
+        VecDelta step = new VecDelta.Linear((short) (nextX - this.x), (short) 0, (short) (nextZ - this.z));
+        this.x = nextX;
+        this.z = nextZ;
+        for (Outbox reader : readers) {
+            for (int id : ids) {
+                reader.add(new ClientboundMoveEntityPacket.Pos(id, step, false));
+            }
+        }
     }
 
     public void close(Outbox viewer) {

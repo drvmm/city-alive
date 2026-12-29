@@ -50,7 +50,8 @@ final class District {
     private final World world;
     private final PathNetwork network;
     private final Settings settings;
-    private final Ghosts ghosts = new Ghosts();
+    /** Seulement si l'on traverse les passants. */
+    private final @Nullable Ghosts ghosts;
     private final Talks talks;
 
     private final Map<UUID, Visitor> visitors = new LinkedHashMap<>();
@@ -69,6 +70,7 @@ final class District {
         this.world = world;
         this.network = network;
         this.settings = crowd.settings();
+        ghosts = settings.npcs().collision() ? null : new Ghosts();
         talks = new Talks(world, settings, crowd.gossip(), crowd.random());
         for (PathLink link : network.links()) {
             if (link.open()) {
@@ -129,7 +131,9 @@ final class District {
             } else if (visitor == null) {
                 boolean newcomer = !bystanders.remove(player.getUniqueId()) && !crowd.isRegular(player);
                 visitor = new Visitor(player, settings.npcs(), newcomer, now);
-                ghosts.create(visitor);
+                if (ghosts != null) {
+                    ghosts.create(visitor);
+                }
                 visitors.put(player.getUniqueId(), visitor);
             } else {
                 visitor.observe(now);
@@ -151,7 +155,9 @@ final class District {
                 dismiss(citizen);
             }
         }
-        ghosts.remove(visitor);
+        if (ghosts != null) {
+            ghosts.remove(visitor);
+        }
         visitor.flush();
     }
 
@@ -338,9 +344,10 @@ final class District {
         }
         talks.advance(now);
         if (!frozen) {
+            visitors.values().forEach(Visitor::follow);
             for (Citizen citizen : citizens) {
                 if (citizen.awake()) {
-                    citizen.live(now);
+                    citizen.live(now, citizens);
                 }
             }
             if (listening) {
@@ -360,7 +367,9 @@ final class District {
     /** Efface tout chez les joueurs. */
     void clear() {
         List.copyOf(citizens).forEach(this::dismiss);
-        visitors.values().forEach(ghosts::remove);
+        if (ghosts != null) {
+            visitors.values().forEach(ghosts::remove);
+        }
         flush();
         visitors.clear();
     }

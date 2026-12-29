@@ -30,7 +30,17 @@ final class Visitor extends Outbox {
 
     private final Player player;
     private final Settings.Npcs distances;
+    /** Où il était à la dernière recherche. */
     private final Location location;
+    /** Où il est en ce moment. */
+    private double x;
+    private double y;
+    private double z;
+    /** Où il était au dernier pas des passants, et ce qu'il a parcouru pendant ce pas. */
+    private double trackX;
+    private double trackZ;
+    private double strideX;
+    private double strideZ;
     private double lookX;
     private double lookY;
     private double lookZ;
@@ -81,6 +91,7 @@ final class Visitor extends Outbox {
         motionY = (location.getY() - motionY) * pace;
         motionZ = (location.getZ() - motionZ) * pace;
         observedAt = now;
+        locate();
         double yaw = Math.toRadians(location.getYaw());
         double pitch = Math.toRadians(location.getPitch());
         lookX = -Math.sin(yaw) * Math.cos(pitch);
@@ -90,6 +101,29 @@ final class Visitor extends Outbox {
         cameras = null;
         // « vanished » : convention des plugins qui cachent le staff.
         noticeable = player.getGameMode() != GameMode.SPECTATOR && !player.isInvisible() && !player.hasMetadata("vanished");
+    }
+
+    /** Relit seulement où il est, à chaque pas des passants : bien moins cher. */
+    void follow() {
+        locate();
+        strideX = x - trackX;
+        strideZ = z - trackZ;
+        trackX = x;
+        trackZ = z;
+    }
+
+    private void locate() {
+        x = player.getX();
+        y = player.getY();
+        z = player.getZ();
+    }
+
+    double strideX() {
+        return strideX;
+    }
+
+    double strideZ() {
+        return strideZ;
     }
 
     /** La distance en blocs au-delà de laquelle le jeu ne dessine plus un personnage. */
@@ -149,27 +183,31 @@ final class Visitor extends Outbox {
     }
 
     double x() {
-        return location.getX();
+        return x;
+    }
+
+    double y() {
+        return y;
     }
 
     double z() {
-        return location.getZ();
+        return z;
     }
 
     double eyeHeight() {
-        return location.getY() + player.getEyeHeight();
+        return y + player.getEyeHeight();
     }
 
     double distanceSquared(double x, double y, double z) {
-        double dx = x - location.getX();
-        double dy = y - location.getY();
-        double dz = z - location.getZ();
+        double dx = x - this.x;
+        double dy = y - this.y;
+        double dz = z - this.z;
         return dx * dx + dy * dy + dz * dz;
     }
 
     /** Vrai si cet endroit est devant lui. */
     boolean faces(double x, double z) {
-        return (x - location.getX()) * lookX + (z - location.getZ()) * lookZ > 0;
+        return (x - this.x) * lookX + (z - this.z) * lookZ > 0;
     }
 
     boolean sees(World world, double x, double y, double z) {
