@@ -1,0 +1,308 @@
+# Tous les textes de CityAlive, au format MiniMessage : https://docs.papermc.io/adventure/minimessage/format
+# Une ligne supprimée reprend son texte d'origine. Relu par /city reload.
+#
+# Les listes sont tirées au sort : plus il y a de phrases, plus la ville paraît vivante.
+# Une liste vide ([]) fait taire les passants sur ce sujet.
+
+prefix: '<gray>[<gold>Ville</gold>]</gray> '
+
+# Ce que disent les passants
+
+speech:
+  # Pour intriguer les joueurs qui passent. <start> : les premiers mots de la rumeur.
+  teasers:
+    - 'Psst… tu connais la nouvelle ?'
+    - 'Approche, j''ai quelque chose à te dire…'
+    - 'Tu ne devineras jamais ce qu''on raconte…'
+    - 'Il paraît que… non, viens plus près.'
+    - '« <start>… » Tu n''en as pas entendu parler ?'
+    - '<start>… mais je parle trop.'
+    - 'Toute l''agora ne parle que de ça !'
+    - 'Hé, toi ! Tu as deux minutes ?'
+    - 'Ne le répète à personne, mais…'
+    - 'On m''a dit : « <start>… »'
+    - 'Par Hermès, quelle nouvelle !'
+    - 'Tu tombes bien, écoute un peu…'
+  # Ce que répond le second passant, quand deux d'entre eux discutent.
+  reactions:
+    - 'Non ? Tu en es sûr ?'
+    - 'Par Zeus, je l''ignorais !'
+    - 'Ma cousine disait la même chose ce matin.'
+    - 'Je n''en crois pas un mot.'
+    - 'Ça ne m''étonne pas du tout.'
+    - 'Qui t''a raconté ça ?'
+    - 'Voilà qui va faire parler !'
+    - 'Hum. À vérifier.'
+    - 'Tout finit par se savoir…'
+    - 'Et moi qui apprends tout en dernier !'
+  # Quand il n'y a pas de rumeur à raconter.
+  small-talk:
+    day:
+      - 'Belle journée pour flâner, non ?'
+      - 'Que les dieux te gardent.'
+      - 'Je cherche de bonnes olives. Une idée ?'
+      - 'On marche, on marche, et on n''arrive jamais.'
+      - 'Ces pavés auront raison de mes sandales.'
+      - 'Il y a du monde en ville aujourd''hui.'
+      - 'Rien de neuf. C''est bien ce qui m''inquiète.'
+      - 'As-tu fait ton offrande, ce matin ?'
+      - 'Mon voisin joue encore de la lyre. Mal.'
+      - 'Je dois être quelque part, mais où ?'
+      - 'Le pain sentait si bon que j''ai fait le détour.'
+      - 'Si tu vois ma chèvre, préviens-moi.'
+    night:
+      - 'Il se fait tard, l''ami.'
+      - 'Les rues sont plus calmes, la nuit.'
+      - 'Tu as vu ces étoiles ?'
+      - 'Je rentre, on m''attend pour dîner.'
+      - 'Garde une torche près de toi.'
+      - 'La nuit, même les statues ont l''air vivantes.'
+      - 'Encore un tour, et je vais dormir.'
+      - 'On dit que les chouettes d''Athéna nous observent.'
+    rain:
+      - 'Zeus est de mauvaise humeur aujourd''hui.'
+      - 'Vite, à l''abri sous le portique !'
+      - 'Mes récoltes vont être contentes, elles.'
+      - 'Et moi qui viens de laver mon manteau…'
+      - 'Un temps à rester près du feu.'
+      - 'Poséidon s''est trompé d''étage.'
+  # Quand le joueur porte une apparence Armor+. <look> : son nom.
+  outfits:
+    - 'Quelle allure ! « <look> », c''est bien ça ?'
+    - '« <look> »… voilà une tenue digne de l''Olympe.'
+    - 'Belle tenue ! On ne voit que toi dans la rue.'
+    - '« <look> » ? Il m''en faudrait une pareille.'
+    - 'Avec ça sur le dos, tu ne passes pas inaperçu.'
+    - 'Même Héphaïstos serait jaloux de ta tenue.'
+
+# Rumeurs tirées des boutiques. <shop> : nom de la boutique, <item> : objet vendu (ou acheté),
+# <amount> : quantité, <price> : prix, <currency> : monnaie.
+
+shops:
+  new-shop:
+    - 'Une nouvelle boutique a ouvert : <shop>. On y vend ceci : <item>.'
+    - 'Tu es déjà allé chez <shop> ? Ça vient d''ouvrir.'
+    - '<shop> vient d''ouvrir ses portes. Au menu : <item>.'
+  new-buyer:
+    - '<shop> rachète de la marchandise. En ce moment : <item>.'
+    - 'De quoi te faire un peu d''argent : <shop> achète ceci : <item>.'
+  out-of-stock:
+    - 'Plus rien chez <shop> ! Tout est parti : <item>.'
+    - 'Inutile de courir chez <shop>. En rupture : <item>.'
+    - 'On s''est arraché ça chez <shop> : <item>. Il n''en reste plus.'
+  price-drop:
+    - '<shop> a baissé ses prix. À saisir : <item>.'
+    - 'Bonne affaire chez <shop> : <item>, moins cher qu''avant.'
+    - 'Si j''étais toi, je passerais chez <shop>. Le prix a baissé : <item>.'
+  # La boutique n'a pas de nom.
+  unnamed:
+    new-shop:
+      - 'Une nouvelle boutique a ouvert en ville. On y vend ceci : <item>.'
+      - 'Un marchand vient de s''installer. Au menu : <item>.'
+    new-buyer:
+      - 'Quelqu''un rachète de la marchandise en ville. En ce moment : <item>.'
+    out-of-stock:
+      - 'Un marchand a tout vendu ! En rupture : <item>.'
+      - 'Introuvable depuis ce matin : <item>.'
+    price-drop:
+      - 'Un marchand a baissé ses prix. À saisir : <item>.'
+      - 'Il paraît que ça coûte moins cher qu''avant : <item>.'
+
+# Confier une rumeur
+
+propose:
+  title: 'Lancer une rumeur'
+  body: 'Que doit-on raconter en ville ? Ton nom ne sera jamais dit aux autres joueurs, mais le staff peut le voir.'
+  price: '<gray>Prix : <gold><price> × <currency>'
+  label: 'La rumeur'
+  confirm: '<green>La confier'
+  cancel: 'Annuler'
+
+rumor:
+  accepted: '<green>C''est noté. La rumeur va bientôt courir en ville.'
+  waiting: '<green>C''est noté. <gray>Elle courra en ville si elle est validée.'
+  disabled: '<red>Les passants n''écoutent pas ce genre de rumeurs.'
+  empty: '<red>Il faut écrire quelque chose.'
+  too-long: '<red>C''est trop long : <max> caractères au plus.'
+  forbidden-word: '<red>Un mot n''est pas autorisé dans cette rumeur.'
+  daily-limit: '<red>Assez de rumeurs pour aujourd''hui. Reviens demain.'
+  cannot-pay: '<red>Il faut <price> × <currency> dans l''inventaire.'
+  help: '<gray>Ajouter : <white>/rumor add <dark_gray>|</dark_gray> <gray>voir :</gray> /rumor list <dark_gray>|</dark_gray> <gray>relire :</gray> /rumor review'
+  none: '<gray>Aucune rumeur pour l''instant.'
+  list: '<gray>Rumeurs : <white><count>'
+  line:
+    running: '<dark_gray><id></dark_gray> <green>●</green> <white><rumor>'
+    soon: '<dark_gray><id></dark_gray> <yellow>●</yellow> <white><rumor> <gray>(bientôt)'
+    waiting: '<dark_gray><id></dark_gray> <red>●</red> <white><rumor> <gray>(à valider)'
+  removed: '<green>Cette rumeur ne court plus.'
+  unknown: '<red>Aucune rumeur n''a ce numéro.'
+
+# Affiché avec la permission cityalive.rumor.see-author
+origin:
+  shops: '<gray>(boutique)'
+  staff: '<gray>(staff : <author>)'
+  players: '<gray>(joueur : <author>)'
+
+# Relire les rumeurs
+
+review:
+  title: 'Rumeur à valider'
+  body: '<gray>À valider : <white><count></white>. Le texte peut être corrigé avant de l''accepter.'
+  text: 'La rumeur'
+  reason: 'Raison d''un refus (facultatif)'
+  accept: '<green>Accepter'
+  reject: '<red>Refuser'
+  later: 'Plus tard'
+  alert: '<yellow>Une rumeur attend une validation : <click:run_command:''/rumor review''><white><u>/rumor review</u></white></click>'
+  waiting: '<yellow>Rumeurs à valider : <white><count></white>. <click:run_command:''/rumor review''><white><u>/rumor review</u></white></click>'
+  accepted: '<green>Rumeur acceptée.'
+  rejected: '<green>Rumeur refusée.'
+  failed: '<red>Impossible : elle a déjà été traitée, ou il faut une autre permission.'
+  none: '<gray>Aucune rumeur à valider.'
+
+letter:
+  refused: '<yellow>Personne ne veut raconter ta rumeur : <white><rumor>'
+  refused-because: '<yellow>Personne ne veut raconter ta rumeur : <white><rumor></white><newline><gray>Raison : <reason>'
+  refund: '<green>Son prix t''a été rendu.'
+
+# Commandes du staff
+
+npc:
+  created: '<green><name> habite maintenant en ville, et arrivera à pied, hors de votre vue. <gray>(<id>)'
+  populated: '<green>Nouveaux habitants : <white><count></white>. Ils arrivent à pied, hors de votre vue.'
+  populated-less: '<yellow>Nouveaux habitants : <white><count></white>. Ajouter des prénoms dans messages.yml (npc.names) pour en créer davantage.'
+  no-path: '<yellow>Il n''y a pas encore de chemin : en tracer un avec <white>/city path record</white>.'
+  removed: '<green><name> a quitté la ville.'
+  dressed: '<green><name> porte maintenant le skin <white><skin></white>.'
+  unknown-skin: '<red>SkinsRestorer ne trouve pas le skin <white><skin></white>.'
+  no-skins-restorer: '<red>SkinsRestorer n''est pas installé.'
+  stays: '<green><name> restera ici.'
+  walks: '<green><name> se promène au hasard des rues.'
+  lives: '<green><name> habite maintenant là.'
+  unknown-hour: '<red><white><time></white> n''est pas une heure. Écrire par exemple <white>8</white> ou <white>8:30</white>.'
+  scheduled: '<green><name> ira à <white><place></white> à partir de <white><time></white>.'
+  list: '<gray>Habitants : <white><count>'
+  line: '<dark_gray><id></dark_gray> <white><name></white> <gray>skin : <skin>'
+  none: '<gray>La ville est vide. En créer : <white>/city npc populate 20'
+  unknown: '<red>Personne ne s''appelle <white><id></white>.'
+  names:
+    - 'Agathe'
+    - 'Alcibiade'
+    - 'Alexis'
+    - 'Althéa'
+    - 'Anaxagore'
+    - 'Andromaque'
+    - 'Anthéa'
+    - 'Archimède'
+    - 'Ariane'
+    - 'Aristarque'
+    - 'Aristide'
+    - 'Aspasie'
+    - 'Bérénice'
+    - 'Callias'
+    - 'Callisto'
+    - 'Cassandre'
+    - 'Chloé'
+    - 'Chrysanthe'
+    - 'Cléandre'
+    - 'Cléon'
+    - 'Corinne'
+    - 'Damon'
+    - 'Daphné'
+    - 'Démétrios'
+    - 'Diogène'
+    - 'Dioné'
+    - 'Doris'
+    - 'Eudoxie'
+    - 'Euphrosyne'
+    - 'Euripide'
+    - 'Galatée'
+    - 'Glaucos'
+    - 'Hégésias'
+    - 'Hélène'
+    - 'Héron'
+    - 'Hippolyte'
+    - 'Ianthe'
+    - 'Iphis'
+    - 'Isidore'
+    - 'Lysandre'
+    - 'Lysias'
+    - 'Mélissa'
+    - 'Ménandre'
+    - 'Myrto'
+    - 'Nausicaa'
+    - 'Nicandre'
+    - 'Nicias'
+    - 'Œnone'
+    - 'Pénélope'
+    - 'Périclès'
+    - 'Phèdre'
+    - 'Philémon'
+    - 'Philippe'
+    - 'Phryné'
+    - 'Praxitèle'
+    - 'Rhéa'
+    - 'Sappho'
+    - 'Solon'
+    - 'Sophronie'
+    - 'Straton'
+    - 'Thaïs'
+    - 'Théodore'
+    - 'Théophile'
+    - 'Timon'
+    - 'Xanthe'
+    - 'Xénia'
+    - 'Xénophon'
+    - 'Zénon'
+    - 'Zoé'
+    - 'Zosime'
+
+path:
+  recording: '<green>C''est parti : marcher dans les rues, puis <white>/city path stop</white>. <gray>Les croisements se font tout seuls.'
+  already-recording: '<yellow>Un chemin est déjà en cours. Pour finir : <white>/city path stop'
+  not-recording: '<red>Aucun chemin en cours. Commencer : <white>/city path record'
+  empty: '<yellow>Rien à garder : le chemin s''enregistre en marchant, pas en volant.'
+  recorded: '<green>Chemin enregistré. <gray>Rues : <white><length> blocs</white>, carrefours : <white><crossroads></white>.'
+  undone: '<green>Dernière modification des chemins annulée.'
+  nothing-to-undo: '<yellow>Rien à annuler.'
+  removed: '<green>Rue retirée. <gray>(<length> blocs)'
+  weighed: '<green>Fréquentation de cette rue changée. <gray>(<length> blocs)'
+  none-nearby: '<red>Aucune rue ici. Les afficher : <white>/city path show'
+  shown: '<green>Les chemins proches sont affichés. <gray>Relancer la commande pour les cacher.'
+  hidden: '<gray>Les chemins sont cachés.'
+
+zone:
+  added: '<green>Zone enregistrée : <white><zone>'
+  removed: '<green>Zone retirée : <white><zone>'
+  unknown: '<red>Aucune zone ne s''appelle <white><zone></white>.'
+  list: '<gray>Les passants n''apparaissent que dans ces zones :'
+  line: '<white><zone></white> <gray><world> : <from> → <to>'
+  none: '<gray>Aucune zone : les passants apparaissent partout où il y a des chemins.'
+
+place:
+  added: '<green>Lieu enregistré : <white><place>'
+  removed: '<green>Lieu retiré : <white><place>'
+  unknown: '<red>Aucun lieu ne s''appelle <white><place></white>.'
+  list: '<gray>Lieux : <white><places>'
+  none: '<gray>Aucun lieu. En créer un ici : <white>/city place add <gray>puis son nom'
+
+stats:
+  crowd: '<gray>Passants actifs : <white><present></white> sur <registered>. Joueurs à portée : <white><visitors></white>.'
+  cost: '<gray>Temps pris par tick : <white><time> ms</white> <dark_gray>(un tick dure 50 ms)'
+  frozen: '<yellow>Le serveur ralentit : les passants ne bougent plus en attendant.'
+  unseen: '<yellow>Tu ne vois pas les passants : fais <white>/rp</white>, ou demande la permission <white>cityalive.npcs</white>.'
+  links: '<gray>SkinsRestorer : <skins>. Armor+ : <outfits>. Shopkeeper Unifier : <unifier>. Boutiques lues dans : <white><shops></white>.'
+  no-shops: '<dark_gray>aucun plugin</dark_gray>'
+  link:
+    used: '<green>relié</green>'
+    'off': '<yellow>coupé dans config.yml</yellow>'
+    absent: '<dark_gray>absent</dark_gray>'
+    unknown: '<red>version non reconnue</red>'
+
+rp:
+  shown: '<green>Les passants sont affichés : tu les croiseras en ville.'
+  hidden: '<gray>Les passants sont masqués. <white>/rp</white> pour les retrouver.'
+
+reload:
+  done: '<green>Configuration relue.'
+  failed: '<red>Rien n''a changé, un fichier contient une erreur : <white><error>'

@@ -1,0 +1,46 @@
+name: CityAlive
+version: '${version}'
+main: fr.drvm.cityalive.CityAlive
+api-version: '26.3'
+author: drvm
+description: Des passants qui se promènent dans la ville et colportent des rumeurs, presque sans coût pour le serveur.
+softdepend: [Shopkeepers, ShopkeeperUnifier, ArmorPlus, SkinsRestorer]
+
+permissions:
+  cityalive.admin:
+    description: Gérer les passants, les chemins, les zones et la configuration (/city)
+    default: op
+  cityalive.npcs:
+    description: Voir les passants. Sans elle, il n'y en a aucun autour du joueur
+    default: true
+  cityalive.rp:
+    description: Afficher ou masquer les passants pour soi (/rp)
+    default: true
+  cityalive.rumor.create:
+    description: Proposer une rumeur (/rumor), si la configuration l'autorise aux joueurs
+    default: true
+  cityalive.rumor.staff:
+    description: Ajouter, lister et retirer des rumeurs (/rumor add, list, remove)
+    default: op
+  cityalive.rumor.bypass:
+    description: Faire courir ses propres rumeurs sans validation
+    default: false
+  cityalive.rumor.see-author:
+    description: Voir d'où vient une rumeur et qui l'a lancée
+    default: op
+  cityalive.rumor.approve.shops:
+    description: Valider les rumeurs des boutiques
+    default: op
+  cityalive.rumor.approve.staff:
+    description: Valider les rumeurs du staff
+    default: op
+  cityalive.rumor.approve.players:
+    description: Valider les rumeurs des joueurs
+    default: op
+  cityalive.rumor.approve.*:
+    description: Valider toutes les rumeurs
+    default: false
+    children:
+      cityalive.rumor.approve.shops: true
+      cityalive.rumor.approve.staff: true
+      cityalive.rumor.approve.players: true

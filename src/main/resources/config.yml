@@ -1,0 +1,116 @@
+# City Alive : des passants qui se promènent dans la ville et colportent des rumeurs.
+# « /city reload » applique les changements sans redémarrer le serveur.
+
+# Langue de messages.yml à sa création et des noms d'objets dans les rumeurs : fr ou en.
+language: fr
+
+# Les passants n'existent que chez les joueurs proches : le serveur ne crée aucune entité.
+# Pour limiter la ville à une zone : /city zone add <nom> (voir zones.yml).
+npcs:
+  # Personne ne voit un passant apparaître ni disparaître : il entre en scène derrière un mur, de quelque côté que
+  # l'on regarde (vue F5 comprise), ou trop loin pour être dessiné, puis il marche vers les joueurs.
+  # false : n'importe où à plus de 16 blocs des joueurs.
+  discreet: true
+  # Distances en blocs, autour de chaque joueur. Un passant apparaît, disparaît, ou marche.
+  spawn-distance: 64
+  despawn-distance: 80
+  walk-distance: 48
+  # Passants visibles en même temps : en tout, et autour d'un même joueur.
+  max-active: 20
+  max-per-player: 8
+  # Entre deux recherches de joueurs proches, en ticks (20 = une seconde).
+  check-interval: 20
+  # Sous ce nombre de TPS, les passants se figent pour laisser la place au reste. 0 : jamais.
+  min-tps: 18
+  # Leur nom au-dessus de la tête.
+  show-names: true
+  # Chacun affiche ou masque les passants pour soi avec /rp. Tant qu'il n'a rien choisi : true, affichés ; false, masqués.
+  # Pour les réserver à certains joueurs : la permission cityalive.npcs.
+  shown-by-default: true
+
+movement:
+  # random : ils se promènent au hasard des chemins. static : ils restent sur place.
+  # Un passant peut avoir son propre comportement, y compris des horaires (/city npc schedule).
+  mode: random
+  # Blocs par seconde (un joueur marche à 4,3), et variation d'un passant à l'autre.
+  speed: 2.2
+  speed-variation: 0.2
+  # Écart maximal avec le milieu du chemin, là où la place le permet.
+  lateral-offset: 0.8
+  # Après chaque point du chemin : une chance de s'arrêter regarder autour de soi, pendant tant de secondes.
+  pause-chance: 0.15
+  pause-duration: 5-20
+  u-turn-chance: 0.05
+  # La nuit, home : les rues se vident et ceux qui ont une maison y rentrent. stay : rien ne change.
+  night: stay
+
+skins:
+  # Noms des skins de SkinsRestorer parmi lesquels les passants tirent le leur, une fois pour toutes.
+  # Sans SkinsRestorer ou sans nom ici, ils portent les skins de base de Minecraft.
+  pool: []
+
+bubbles:
+  # side : à côté du passant. above : au-dessus de sa tête.
+  position: side
+  # Jusqu'à quelle distance on voit les bulles, en blocs.
+  distance: 16
+  # Largeur d'une ligne, en pixels de la police du jeu (une lettre en fait environ 6).
+  line-width: 120
+  size: 0.8
+  background: '#F6ECD6'
+  text: '#3A2A1C'
+
+rumors:
+  # Un joueur qui passe à cette distance d'un passant l'entend commencer une rumeur ; un clic droit pour la suite.
+  teaser-distance: 6
+  teaser-seconds: 5
+  # Secondes avant qu'un même joueur soit de nouveau abordé.
+  cooldown: 180
+  # Une rumeur attend un moment au hasard avant de circuler : personne ne devine qui l'a lancée.
+  delay-minutes: 5-30
+  lifetime-days: 3
+  # Quand deux passants se croisent, une chance qu'ils s'arrêtent pour bavarder.
+  chat-chance: 0.3
+  max-length: 160
+  # Refusés dans les rumeurs des joueurs, sans tenir compte des majuscules ni des accents.
+  forbidden-words: []
+
+  # D'où viennent les rumeurs. Les passants ne le disent jamais.
+  sources:
+    # Tirées toutes seules des boutiques du plugin Shopkeepers.
+    shops:
+      enabled: true
+      new-shop: true
+      out-of-stock: true
+      price-drop: true
+      # Baisse minimale pour en parler, en pourcentage.
+      min-price-drop: 10
+      # Une boutique ne fait pas parler d'elle plus souvent, pour chaque sorte de rumeur.
+      hours-between: 24
+    # /rumor add
+    staff:
+      enabled: true
+    # /rumor : un joueur paie pour faire courir une rumeur. Son nom n'est visible que du staff.
+    players:
+      enabled: false
+      price: 5
+      currency: EMERALD
+      max-per-day: 1
+
+# Les autres plugins drvm dont les passants se servent dans leurs dialogues, s'ils sont installés.
+# Mettre false pour ne pas s'en servir ; un plugin absent est simplement ignoré.
+integrations:
+  # Armor+ : les passants commentent la tenue que porte un joueur. Une armure cachée ne fait rien dire.
+  armor-plus: true
+  # Shopkeeper Unifier : les rumeurs suivent son catalogue. Une boutique qu'il masque n'est jamais citée.
+  shopkeeper-unifier: true
+
+# true : la rumeur attend qu'une personne autorisée l'accepte (/rumor review).
+approval:
+  shops: false
+  staff: false
+  players: true
+  # Prévenir les personnes concernées quand une rumeur attend.
+  notify: true
+  # Sans réponse au bout de tant de jours, la rumeur est refusée et le joueur remboursé.
+  expire-days: 3

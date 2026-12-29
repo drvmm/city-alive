@@ -1,0 +1,308 @@
+# Every CityAlive text, in MiniMessage format: https://docs.papermc.io/adventure/minimessage/format
+# A deleted line goes back to its original text. Read again by /city reload.
+#
+# Lists are picked at random: the more lines, the livelier the city.
+# An empty list ([]) keeps the citizens quiet about that subject.
+
+prefix: '<gray>[<gold>City</gold>]</gray> '
+
+# What the citizens say
+
+speech:
+  # To catch the ear of passing players. <start>: the first words of the rumor.
+  teasers:
+    - 'Psst… have you heard the news?'
+    - 'Come closer, I have something to tell you…'
+    - 'You will never guess what people are saying…'
+    - 'They say that… no, come closer.'
+    - '"<start>…" You haven''t heard about it?'
+    - '<start>… but I talk too much.'
+    - 'The whole agora is talking about it!'
+    - 'Hey, you! Got a minute?'
+    - 'Don''t tell anyone, but…'
+    - 'Someone told me: "<start>…"'
+    - 'By Hermes, what a story!'
+    - 'Just the person I was looking for. Listen…'
+  # What the second citizen answers when two of them chat.
+  reactions:
+    - 'No! Are you sure?'
+    - 'By Zeus, I had no idea!'
+    - 'My cousin said the same this morning.'
+    - 'I don''t believe a word of it.'
+    - 'That doesn''t surprise me at all.'
+    - 'Who told you that?'
+    - 'Now that will get people talking!'
+    - 'Hm. I''d check that first.'
+    - 'Everything comes out in the end…'
+    - 'And I''m always the last to know!'
+  # When there is no rumor to tell.
+  small-talk:
+    day:
+      - 'Lovely day for a stroll, isn''t it?'
+      - 'May the gods keep you.'
+      - 'I''m after some good olives. Any idea?'
+      - 'We walk and walk, and never arrive.'
+      - 'These cobbles will be the end of my sandals.'
+      - 'The city is busy today.'
+      - 'Nothing new. That''s what worries me.'
+      - 'Have you made your offering this morning?'
+      - 'My neighbor is playing the lyre again. Badly.'
+      - 'I should be somewhere, but where?'
+      - 'The bread smelled so good I took the long way.'
+      - 'If you see my goat, let me know.'
+    night:
+      - 'It''s getting late, my friend.'
+      - 'The streets are quieter at night.'
+      - 'Have you seen those stars?'
+      - 'I''m heading home, dinner is waiting.'
+      - 'Keep a torch close by.'
+      - 'At night, even the statues look alive.'
+      - 'One more round, then off to bed.'
+      - 'They say Athena''s owls are watching us.'
+    rain:
+      - 'Zeus is in a bad mood today.'
+      - 'Quick, under the portico!'
+      - 'My crops will be happy, at least.'
+      - 'And I had just washed my cloak…'
+      - 'A day to stay by the fire.'
+      - 'Poseidon got the wrong floor.'
+  # When the player wears an Armor+ look. <look>: its name.
+  outfits:
+    - 'What style! "<look>", isn''t it?'
+    - '"<look>"… now that is an outfit worthy of Olympus.'
+    - 'Nice outfit! You stand out in the whole street.'
+    - '"<look>"? I could use one like that.'
+    - 'Nobody could miss you in that.'
+    - 'Even Hephaestus would envy your outfit.'
+
+# Rumors taken from the shops. <shop>: name of the shop, <item>: item sold (or bought),
+# <amount>: quantity, <price>: price, <currency>: currency.
+
+shops:
+  new-shop:
+    - 'A new shop has opened: <shop>. On sale there: <item>.'
+    - 'Have you been to <shop> yet? It just opened.'
+    - '<shop> has just opened its doors. On offer: <item>.'
+  new-buyer:
+    - '<shop> is buying goods. Right now: <item>.'
+    - 'A way to earn some coin: <shop> is buying this: <item>.'
+  out-of-stock:
+    - 'Nothing left at <shop>! All gone: <item>.'
+    - 'No use running to <shop>. Out of stock: <item>.'
+    - 'People fought over this at <shop>: <item>. There is none left.'
+  price-drop:
+    - '<shop> has lowered its prices. Worth a look: <item>.'
+    - 'A bargain at <shop>: <item>, cheaper than before.'
+    - 'If I were you, I''d stop by <shop>. The price went down: <item>.'
+  # The shop has no name.
+  unnamed:
+    new-shop:
+      - 'A new shop has opened in town. On sale there: <item>.'
+      - 'A merchant has just moved in. On offer: <item>.'
+    new-buyer:
+      - 'Someone in town is buying goods. Right now: <item>.'
+    out-of-stock:
+      - 'A merchant sold everything! Out of stock: <item>.'
+      - 'Nowhere to be found since this morning: <item>.'
+    price-drop:
+      - 'A merchant has lowered the prices. Worth a look: <item>.'
+      - 'They say this is cheaper than before: <item>.'
+
+# Handing over a rumor
+
+propose:
+  title: 'Start a rumor'
+  body: 'What should people say in town? Other players will never be told your name, but the staff can see it.'
+  price: '<gray>Price: <gold><price> × <currency>'
+  label: 'The rumor'
+  confirm: '<green>Pass it on'
+  cancel: 'Cancel'
+
+rumor:
+  accepted: '<green>Got it. The rumor will soon be all over town.'
+  waiting: '<green>Got it. <gray>It will spread if it is approved.'
+  disabled: '<red>The citizens don''t listen to that kind of rumor.'
+  empty: '<red>Write something first.'
+  too-long: '<red>Too long: <max> characters at most.'
+  forbidden-word: '<red>This rumor contains a word that is not allowed.'
+  daily-limit: '<red>Enough rumors for today. Come back tomorrow.'
+  cannot-pay: '<red>You need <price> × <currency> in your inventory.'
+  help: '<gray>Add: <white>/rumor add <dark_gray>|</dark_gray> <gray>see:</gray> /rumor list <dark_gray>|</dark_gray> <gray>review:</gray> /rumor review'
+  none: '<gray>No rumors yet.'
+  list: '<gray>Rumors: <white><count>'
+  line:
+    running: '<dark_gray><id></dark_gray> <green>●</green> <white><rumor>'
+    soon: '<dark_gray><id></dark_gray> <yellow>●</yellow> <white><rumor> <gray>(soon)'
+    waiting: '<dark_gray><id></dark_gray> <red>●</red> <white><rumor> <gray>(to review)'
+  removed: '<green>This rumor has stopped spreading.'
+  unknown: '<red>No rumor has this number.'
+
+# Shown with the cityalive.rumor.see-author permission
+origin:
+  shops: '<gray>(shop)'
+  staff: '<gray>(staff: <author>)'
+  players: '<gray>(player: <author>)'
+
+# Reviewing rumors
+
+review:
+  title: 'Rumor to review'
+  body: '<gray>To review: <white><count></white>. The text can be corrected before accepting it.'
+  text: 'The rumor'
+  reason: 'Reason for refusing (optional)'
+  accept: '<green>Accept'
+  reject: '<red>Refuse'
+  later: 'Later'
+  alert: '<yellow>A rumor is waiting for review: <click:run_command:''/rumor review''><white><u>/rumor review</u></white></click>'
+  waiting: '<yellow>Rumors to review: <white><count></white>. <click:run_command:''/rumor review''><white><u>/rumor review</u></white></click>'
+  accepted: '<green>Rumor accepted.'
+  rejected: '<green>Rumor refused.'
+  failed: '<red>Not possible: it has already been handled, or you need another permission.'
+  none: '<gray>No rumors to review.'
+
+letter:
+  refused: '<yellow>Nobody wants to spread your rumor: <white><rumor>'
+  refused-because: '<yellow>Nobody wants to spread your rumor: <white><rumor></white><newline><gray>Reason: <reason>'
+  refund: '<green>You got its price back.'
+
+# Staff commands
+
+npc:
+  created: '<green><name> now lives in the city, and will walk in from out of sight. <gray>(<id>)'
+  populated: '<green>New citizens: <white><count></white>. They walk in from out of sight.'
+  populated-less: '<yellow>New citizens: <white><count></white>. Add names in messages.yml (npc.names) to create more.'
+  no-path: '<yellow>There is no path yet: record one with <white>/city path record</white>.'
+  removed: '<green><name> has left the city.'
+  dressed: '<green><name> now wears the skin <white><skin></white>.'
+  unknown-skin: '<red>SkinsRestorer cannot find the skin <white><skin></white>.'
+  no-skins-restorer: '<red>SkinsRestorer is not installed.'
+  stays: '<green><name> will stay here.'
+  walks: '<green><name> strolls through the streets.'
+  lives: '<green><name> now lives there.'
+  unknown-hour: '<red><white><time></white> is not a time. Write <white>8</white> or <white>8:30</white>, for example.'
+  scheduled: '<green><name> will go to <white><place></white> from <white><time></white>.'
+  list: '<gray>Citizens: <white><count>'
+  line: '<dark_gray><id></dark_gray> <white><name></white> <gray>skin: <skin>'
+  none: '<gray>The city is empty. Create some: <white>/city npc populate 20'
+  unknown: '<red>Nobody is called <white><id></white>.'
+  names:
+    - 'Agatha'
+    - 'Alcibiades'
+    - 'Alexis'
+    - 'Althea'
+    - 'Anaxagoras'
+    - 'Andromache'
+    - 'Anthea'
+    - 'Archimedes'
+    - 'Ariadne'
+    - 'Aristarchus'
+    - 'Aristides'
+    - 'Aspasia'
+    - 'Berenice'
+    - 'Callias'
+    - 'Callisto'
+    - 'Cassandra'
+    - 'Chloe'
+    - 'Chrysanthe'
+    - 'Cleander'
+    - 'Cleon'
+    - 'Corinna'
+    - 'Damon'
+    - 'Daphne'
+    - 'Demetrios'
+    - 'Diogenes'
+    - 'Dione'
+    - 'Doris'
+    - 'Eudoxia'
+    - 'Euphrosyne'
+    - 'Euripides'
+    - 'Galatea'
+    - 'Glaucos'
+    - 'Hegesias'
+    - 'Helen'
+    - 'Heron'
+    - 'Hippolyta'
+    - 'Ianthe'
+    - 'Iphis'
+    - 'Isidoros'
+    - 'Lysander'
+    - 'Lysias'
+    - 'Melissa'
+    - 'Menander'
+    - 'Myrto'
+    - 'Nausicaa'
+    - 'Nicander'
+    - 'Nicias'
+    - 'Oenone'
+    - 'Penelope'
+    - 'Pericles'
+    - 'Phaedra'
+    - 'Philemon'
+    - 'Philippos'
+    - 'Phryne'
+    - 'Praxiteles'
+    - 'Rhea'
+    - 'Sappho'
+    - 'Solon'
+    - 'Sophronia'
+    - 'Straton'
+    - 'Thais'
+    - 'Theodoros'
+    - 'Theophilos'
+    - 'Timon'
+    - 'Xanthe'
+    - 'Xenia'
+    - 'Xenophon'
+    - 'Zeno'
+    - 'Zoe'
+    - 'Zosimos'
+
+path:
+  recording: '<green>Go: walk through the streets, then <white>/city path stop</white>. <gray>Crossroads make themselves.'
+  already-recording: '<yellow>A path is already being recorded. To finish: <white>/city path stop'
+  not-recording: '<red>No path is being recorded. Start: <white>/city path record'
+  empty: '<yellow>Nothing to keep: a path is recorded by walking, not by flying.'
+  recorded: '<green>Path saved. <gray>Streets: <white><length> blocks</white>, crossroads: <white><crossroads></white>.'
+  undone: '<green>The last change to the paths was undone.'
+  nothing-to-undo: '<yellow>Nothing to undo.'
+  removed: '<green>Street removed. <gray>(<length> blocks)'
+  weighed: '<green>This street is now more or less busy. <gray>(<length> blocks)'
+  none-nearby: '<red>No street here. Show them: <white>/city path show'
+  shown: '<green>Nearby paths are shown. <gray>Run the command again to hide them.'
+  hidden: '<gray>Paths are hidden.'
+
+zone:
+  added: '<green>Zone saved: <white><zone>'
+  removed: '<green>Zone removed: <white><zone>'
+  unknown: '<red>No zone is called <white><zone></white>.'
+  list: '<gray>Citizens only appear in these zones:'
+  line: '<white><zone></white> <gray><world>: <from> → <to>'
+  none: '<gray>No zone: citizens appear wherever there are paths.'
+
+place:
+  added: '<green>Place saved: <white><place>'
+  removed: '<green>Place removed: <white><place>'
+  unknown: '<red>No place is called <white><place></white>.'
+  list: '<gray>Places: <white><places>'
+  none: '<gray>No places. Create one here: <white>/city place add <gray>then its name'
+
+stats:
+  crowd: '<gray>Active citizens: <white><present></white> of <registered>. Players in range: <white><visitors></white>.'
+  cost: '<gray>Time taken per tick: <white><time> ms</white> <dark_gray>(a tick lasts 50 ms)'
+  frozen: '<yellow>The server is slowing down: citizens stand still for now.'
+  unseen: '<yellow>You cannot see citizens: type <white>/rp</white>, or ask for the <white>cityalive.npcs</white> permission.'
+  links: '<gray>SkinsRestorer: <skins>. Armor+: <outfits>. Shopkeeper Unifier: <unifier>. Shops read from: <white><shops></white>.'
+  no-shops: '<dark_gray>no plugin</dark_gray>'
+  link:
+    used: '<green>connected</green>'
+    'off': '<yellow>turned off in config.yml</yellow>'
+    absent: '<dark_gray>not installed</dark_gray>'
+    unknown: '<red>unknown version</red>'
+
+rp:
+  shown: '<green>Citizens are shown: you will meet them in town.'
+  hidden: '<gray>Citizens are hidden. <white>/rp</white> to see them again.'
+
+reload:
+  done: '<green>Settings reloaded.'
+  failed: '<red>Nothing changed, a file contains an error: <white><error>'
