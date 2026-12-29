@@ -29,15 +29,15 @@ ENGLISH = {
     # Performances
     "MESURÉ AVEC 20 JOUEURS ET 20 PASSANTS": "MEASURED WITH 20 PLAYERS AND 20 TOWNSFOLK",
     "le maximum, avec ou sans le plugin": "the maximum, plugin on or off",
-    "0,03 ms": "0.03 ms",
+    "0,08 ms": "0.08 ms",
     "par tick pour les passants": "per tick for the townsfolk",
     "entité ajoutée sur le serveur": "entities added on the server",
     "Un tick du serveur dure 50 ms": "One server tick lasts 50 ms",
     "serveur : 9 ms": "server: 9 ms",
     "libre": "free",
     "City Alive : ce trait doré, à l'échelle": "City Alive: this golden line, to scale",
-    "Avec 20 joueurs et 20 passants : 20 TPS, 0,03 ms par tick pour les passants, aucune entité sur le serveur.":
-        "With 20 players and 20 townsfolk: 20 TPS, 0.03 ms per tick for the townsfolk, no entity on the server.",
+    "Avec 20 joueurs et 20 passants : 20 TPS, 0,08 ms par tick pour les passants, aucune entité sur le serveur.":
+        "With 20 players and 20 townsfolk: 20 TPS, 0.08 ms per tick for the townsfolk, no entity on the server.",
 
     # Boutons
     "Passants": "Townsfolk",

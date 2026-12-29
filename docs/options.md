@@ -14,6 +14,7 @@ Tout se règle dans `plugins/CityAlive/config.yml`. Ensuite, `/city reload` appl
 | `walk-distance` | `48` | Au-delà, il reste immobile. |
 | `max-active` | `20` | Passants visibles en même temps, en tout. |
 | `max-per-player` | `8` | Passants visibles autour d'un même joueur. |
+| `collision` | `true` | On ne passe pas au travers des passants. `false` : on les traverse. [En détail](passants.md#leur-passer-devant) |
 | `check-interval` | `20` | Ticks entre deux recherches de joueurs proches. |
 | `min-tps` | `18` | Sous ce nombre de TPS, les passants se figent. `0` : jamais. |
 | `show-names` | `true` | Leur nom au-dessus de la tête. |

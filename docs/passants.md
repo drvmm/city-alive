@@ -22,6 +22,19 @@ Les passants marchent sur des chemins que tu traces une fois pour toutes, en mar
 > [!NOTE]
 > Le chemin s'enregistre à pied. Escaliers et pentes passent sans souci, le vol ne compte pas.
 
+## Leur passer devant
+
+Les passants prennent de la place, comme n'importe qui dans une rue :
+
+- tu ne restes pas dans un passant : le jeu te repousse doucement, comme avec un villageois ;
+- si tu cours vers lui, il fait un pas de côté. S'il parle, sa bulle le suit ;
+- si tu lui barres la route, il te contourne, ou attend un peu s'il n'a pas la place ;
+- entre eux, ils s'évitent, même à un carrefour.
+
+Il s'écarte de moins d'un bloc, jamais dans un mur ni dans le vide, puis reprend sa place. Même dans une ruelle d'un bloc de large, il ne te bloque pas : continue d'avancer, tu passes.
+
+Pour les traverser librement : `npcs.collision: false`.
+
 ## Peupler la ville
 
 | Commande | Effet |

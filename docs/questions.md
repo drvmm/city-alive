@@ -18,7 +18,13 @@ Sans SkinsRestorer, ils portent les skins de base du jeu. Avec, liste des noms d
 
 ## Peut-on les pousser, les tuer ou les voler ?
 
-Non. Ce ne sont pas des créatures du serveur : ils n'ont ni vie, ni inventaire, ni collision, et les monstres les ignorent. Les protections de zone n'ont rien à autoriser.
+Les bousculer, un peu : ils s'écartent, puis reprennent leur place. [Leur passer devant](passants.md#leur-passer-devant)
+
+Les tuer ou les voler, non. Ce ne sont pas des créatures du serveur : ils n'ont ni vie, ni inventaire, et les monstres les ignorent. Les protections de zone n'ont rien à autoriser.
+
+## On passe au travers des passants
+
+Vérifie `npcs.collision` dans `config.yml`. Si l'option est active, un autre plugin désactive sans doute les collisions des joueurs, comme TAB avec ses équipes : le jeu ne te repousse alors plus d'un passant. Lui s'écarte quand même.
 
 ## Peut-on savoir qui a lancé une rumeur ?
 

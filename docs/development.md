@@ -48,7 +48,8 @@ flowchart LR
 ### Ce qui le garde léger
 
 - `Crowd.look` cherche les joueurs une fois par seconde. Sans personne près des rues, rien d'autre ne tourne.
-- `Crowd.step` avance les passants tous les trois ticks. Entre deux envois, c'est le jeu du joueur qui lisse le mouvement.
+- `Crowd.step` avance les passants tous les deux ticks, la durée sur laquelle le jeu du joueur étale chaque déplacement (`Puppet.GLIDE`). Avec un pas plus long, le passant se figerait entre deux envois.
+- `Sidestep` écarte un passant de sa route pour ne toucher personne, et `Gaze` le fait tourner peu à peu. Le joueur, lui, est repoussé par son propre jeu : le serveur ne corrige jamais sa position.
 - Chaque joueur reçoit un seul paquet groupé par étape (`Outbox`), écrit hors du thread principal.
 - Aucun chunk n'est chargé. La vue est calculée sur les chunks déjà présents, seulement quand un passant entre ou sort.
 

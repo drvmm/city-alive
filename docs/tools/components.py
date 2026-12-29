@@ -68,7 +68,7 @@ def cost():
     tick, server, plugin = 50, 9, .034
     scale = width / tick
     used = left + server * scale
-    facts = (("20 TPS", "le maximum, avec ou sans le plugin", OLIVE), (t("0,03 ms"), "par tick pour les passants", GOLD),
+    facts = (("20 TPS", "le maximum, avec ou sans le plugin", OLIVE), (t("0,08 ms"), "par tick pour les passants", GOLD),
              ("0", "entité ajoutée sur le serveur", AEGEAN))
     body = light("cost", 240, 60, 620, 240) + text(left, 58, t("MESURÉ AVEC 20 JOUEURS ET 20 PASSANTS"), 19, AEGEAN, "mono")
     for i, (value, label, color) in enumerate(facts):
@@ -82,7 +82,7 @@ def cost():
              + text(left + 18, top + 29, t("serveur : 9 ms"), 19, SNOW, "medium", fit=server * scale - 30)
              + text(used + 24, top + 29, t("libre"), 19, MIST, "medium")
              + text(used + 12, top + 74, t("City Alive : ce trait doré, à l'échelle"), 20, SNOW, "medium"))
-    return document(WIDE, 366, t("Avec 20 joueurs et 20 passants : 20 TPS, 0,03 ms par tick pour les passants, aucune entité sur le serveur."),
+    return document(WIDE, 366, t("Avec 20 joueurs et 20 passants : 20 TPS, 0,08 ms par tick pour les passants, aucune entité sur le serveur."),
                     body, glow("cost", "#3E7FC4", .3), radius=24)
 
 

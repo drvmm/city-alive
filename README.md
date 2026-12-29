@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/en/badges/version.svg" height="30" alt="Version 1.0.0">
+  <img src="docs/assets/en/badges/version.svg" height="30" alt="Version 1.1.0">
   <img src="docs/assets/en/badges/minecraft.svg" height="30" alt="Minecraft 26.3">
   <img src="docs/assets/en/badges/paper.svg" height="30" alt="Paper server">
   <img src="docs/assets/en/badges/java.svg" height="30" alt="Java 25 or later">
@@ -68,14 +68,14 @@ Townsfolk follow your streets, stop, and cross paths. One of them calls out: "Ps
 
 ## Performance
 
-<a href="docs/performances.md"><img src="docs/assets/en/cost.svg" width="100%" alt="With 20 players and 20 townsfolk: 20 TPS, 0.03 ms per tick for the townsfolk, no entity on the server"></a>
+<a href="docs/performances.md"><img src="docs/assets/en/cost.svg" width="100%" alt="With 20 players and 20 townsfolk: 20 TPS, 0.08 ms per tick for the townsfolk, no entity on the server"></a>
 
 | Players | Townsfolk | Townsfolk time per tick | Server tick without the plugin | With the plugin | TPS with the plugin |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| 0 | 0 | **0.004 ms** | 0.8 ms | 1.0 ms | 20.0 |
-| 1 | 20 | **0.030 ms** | 2.1 ms | 2.4 ms | 20.0 |
-| 5 | 20 | **0.027 ms** | 3.7 ms | 4.0 ms | 20.0 |
-| 20 | 20 | **0.034 ms** | 9.4 ms | 9.0 ms | 20.0 |
+| 0 | 0 | **0.005 ms** | 0.9 ms | 1.1 ms | 20.0 |
+| 1 | 20 | **0.090 ms** | 2.3 ms | 2.4 ms | 20.0 |
+| 5 | 20 | **0.056 ms** | 3.7 ms | 4.2 ms | 20.0 |
+| 20 | 20 | **0.081 ms** | 8.2 ms | 8.3 ms | 20.0 |
 
 The server has 50 ms for each tick, and 20 TPS is the maximum. Measured on a small shared VPS, with fake players walking around the city: [method and full results](docs/performances.md).
 
@@ -99,6 +99,7 @@ Every text, including what the townsfolk say, can be changed or translated in `m
 |---|---|:---:|
 | Arriving out of the players' sight | `npcs.discreet` | on |
 | Shown to everyone at first, and `/rp` to change it | `npcs.shown-by-default` | on |
+| Bumping into them instead of walking through | `npcs.collision` | on |
 | Strolling at random, or standing still | `movement.mode` | `random` |
 | Going home at night | `movement.night` | off |
 | Rumors from Shopkeepers shops | `rumors.sources.shops.enabled` | on |

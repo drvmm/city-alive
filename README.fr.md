@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/badges/version.svg" height="30" alt="Version 1.0.0">
+  <img src="docs/assets/badges/version.svg" height="30" alt="Version 1.1.0">
   <img src="docs/assets/badges/minecraft.svg" height="30" alt="Minecraft 26.3">
   <img src="docs/assets/badges/paper.svg" height="30" alt="Serveur Paper">
   <img src="docs/assets/badges/java.svg" height="30" alt="Java 25 ou plus">
@@ -65,14 +65,14 @@ Des passants suivent tes rues, s'arrêtent, se croisent. L'un d'eux t'interpelle
 
 ## Les performances
 
-<a href="docs/performances.md"><img src="docs/assets/cost.svg" width="100%" alt="Avec 20 joueurs et 20 passants : 20 TPS, 0,03 ms par tick pour les passants, aucune entité sur le serveur"></a>
+<a href="docs/performances.md"><img src="docs/assets/cost.svg" width="100%" alt="Avec 20 joueurs et 20 passants : 20 TPS, 0,08 ms par tick pour les passants, aucune entité sur le serveur"></a>
 
 | Joueurs | Passants | Temps des passants par tick | Tick du serveur sans le plugin | Avec le plugin | TPS avec le plugin |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| 0 | 0 | **0,004 ms** | 0,8 ms | 1,0 ms | 20,0 |
-| 1 | 20 | **0,030 ms** | 2,1 ms | 2,4 ms | 20,0 |
-| 5 | 20 | **0,027 ms** | 3,7 ms | 4,0 ms | 20,0 |
-| 20 | 20 | **0,034 ms** | 9,4 ms | 9,0 ms | 20,0 |
+| 0 | 0 | **0,005 ms** | 0,9 ms | 1,1 ms | 20,0 |
+| 1 | 20 | **0,090 ms** | 2,3 ms | 2,4 ms | 20,0 |
+| 5 | 20 | **0,056 ms** | 3,7 ms | 4,2 ms | 20,0 |
+| 20 | 20 | **0,081 ms** | 8,2 ms | 8,3 ms | 20,0 |
 
 Le serveur a 50 ms pour chaque tick, et 20 TPS est le maximum. Mesuré sur un petit VPS partagé, avec des joueurs factices qui marchent en ville : [la méthode et tous les relevés](docs/performances.md).
 
@@ -96,6 +96,7 @@ Tous les textes, phrases des passants comprises, se changent ou se traduisent da
 |---|---|:---:|
 | Arrivée hors de vue des joueurs | `npcs.discreet` | oui |
 | Visibles de tous au départ, et `/rp` pour changer | `npcs.shown-by-default` | oui |
+| On les bouscule au lieu de les traverser | `npcs.collision` | oui |
 | Promenade au hasard, ou passants immobiles | `movement.mode` | `random` |
 | Rentrer à la maison la nuit | `movement.night` | non |
 | Rumeurs des boutiques Shopkeepers | `rumors.sources.shops.enabled` | oui |
