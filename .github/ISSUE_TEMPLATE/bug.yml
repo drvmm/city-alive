@@ -1,0 +1,49 @@
+name: Bug report · Signaler un bug
+description: Something does not work as described. · Quelque chose ne marche pas comme prévu.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: You can answer in English or French. · Tu peux répondre en anglais ou en français.
+  - type: input
+    id: version
+    attributes:
+      label: City Alive version · Version de City Alive
+      description: Shown by `/version CityAlive`.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: servers
+    attributes:
+      label: Server version · Version du serveur
+      description: Shown by `/version`. Add the version of SkinsRestorer, Shopkeepers or Armor+ if the problem involves them. · Ajoute celle de SkinsRestorer, Shopkeepers ou Armor+ si le problème les concerne.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens, and what did you expect? · Que se passe-t-il, et qu'attendais-tu ?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · Étapes pour reproduire
+      placeholder: |
+        1. Record a path with `/city path record`
+        2. `/city npc populate 5`
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log · Journal du serveur
+      description: The error from `logs/latest.log`, if there is one. Remove IP addresses and passwords. · L'erreur, sans adresse IP ni mot de passe.
+      render: text
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else · Autres informations
+      description: Other plugins, screenshots, the output of `/city stats`, or the related part of `config.yml`. · Autres plugins, captures, résultat de `/city stats` ou extrait de `config.yml`.

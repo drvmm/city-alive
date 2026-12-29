@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security flaw · Faille de sécurité
+    url: https://github.com/drvmm/city-alive/security/policy
+    about: Please report it privately, not in a public issue. · À signaler en privé, pas dans une issue publique.
+  - name: Documentation (français)
+    url: https://github.com/drvmm/city-alive/blob/main/docs/questions.md
+    about: Common questions and limits. · Questions fréquentes et limites.

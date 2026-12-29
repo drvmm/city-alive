@@ -1,0 +1,95 @@
+# Compile et teste le plugin, y compris pour les PR externes, puis publie le jar depuis main et les tags.
+#
+# Uniquement sur les machines de GitHub. Ne rattache pas de machine personnelle à ce dépôt public : une PR peut
+# modifier ce fichier, donc choisir la machine qui exécute son code.
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: gradle
+
+      - name: Compiler et tester
+        run: ./gradlew build
+
+      - name: Vérifier la documentation
+        run: python3 docs/tools/check.py
+
+      # Nom fixe, pour que les liens de téléchargement du README ne changent jamais.
+      - name: Préparer le jar
+        run: cp build/libs/CityAlive-*.jar build/libs/CityAlive.jar
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: CityAlive
+          path: build/libs/
+          if-no-files-found: error
+
+  # Seul job autorisé à écrire dans le dépôt. Il ne compile rien et ne tourne jamais pour une PR.
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: CityAlive
+          path: release
+
+      # Les notes viennent de CHANGELOG.md : section de la version pour un tag, « Unreleased » pour main.
+      - name: Lire les notes de version
+        run: |
+          section=Unreleased
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then section="${GITHUB_REF_NAME#v}"; fi
+          awk -v section="$section" '/^## /{found = ($2 == section); next} found' CHANGELOG.md > notes.md
+
+      # Chaque push sur main remplace la pré-version « dev » :
+      # https://github.com/drvmm/city-alive/releases/download/dev/CityAlive.jar
+      - name: Publier la version de développement
+        if: github.ref == 'refs/heads/main'
+        run: |
+          printf '\nBuilt automatically from %s. For a stable version, use the [latest release](https://github.com/%s/releases/latest).\n' \
+            "${GITHUB_SHA::7}" "$GITHUB_REPOSITORY" >> notes.md
+          gh release delete dev --cleanup-tag --yes 2>/dev/null || true
+          gh release create dev release/* --target "$GITHUB_SHA" --prerelease \
+            --title "Latest build of main" --notes-file notes.md
+
+      # Un tag vX.Y.Z publie une version stable :
+      # https://github.com/drvmm/city-alive/releases/latest/download/CityAlive.jar
+      - name: Publier la version stable
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          test -f "release/CityAlive-$version.jar" || { echo "::error::Le projet n'est pas en version $version"; exit 1; }
+          grep -q '[^[:space:]]' notes.md || { echo "::error::CHANGELOG.md n'a pas de section $version"; exit 1; }
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag --latest \
+            --title "City Alive $version" --notes-file notes.md
