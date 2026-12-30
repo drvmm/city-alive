@@ -306,3 +306,51 @@ rp:
 reload:
   done: '<green>Configuration relue.'
   failed: '<red>Rien n''a changé, un fichier contient une erreur : <white><error>'
+
+# /city help : ce que fait chaque commande
+
+help:
+  title: '<gray>Les commandes. Un clic les écrit dans le chat.'
+  line: '<yellow><command></yellow> <gray><about>'
+  npc:
+    about: 'les passants'
+    create: 'ajoute un passant'
+    populate: 'en ajoute plusieurs, avec des prénoms au hasard'
+    remove: 'retire un passant'
+    skin: 'lui donne un skin de SkinsRestorer'
+    here: 'le poste là où tu es'
+    walk: 'le laisse se promener'
+    home: 'lui donne une maison'
+    schedule: 'l''envoie dans un lieu à une heure donnée'
+    list: 'liste les passants et leurs identifiants'
+  path:
+    about: 'les rues où ils marchent'
+    record: 'trace les rues pendant que tu marches'
+    stop: 'enregistre le tracé'
+    undo: 'annule la dernière modification'
+    remove: 'retire la rue où tu es'
+    weight: 'plus ou moins de passage, de 1 à 10'
+    show: 'affiche ou cache les rues proches'
+  zone:
+    about: 'les zones où ils apparaissent'
+    add: 'crée une zone entre deux coins'
+    height: 'limite une zone en hauteur'
+    remove: 'retire une zone'
+    list: 'liste les zones'
+  place:
+    about: 'les lieux des maisons et des horaires'
+    add: 'enregistre un lieu là où tu es'
+    remove: 'retire un lieu'
+    list: 'liste les lieux'
+  stats: 'passants actifs, temps pris par tick, plugins reliés'
+  reload: 'relit les fichiers du plugin'
+  rumor:
+    about: 'les rumeurs'
+    propose: 'propose une rumeur'
+    add: 'lance une rumeur au nom de l''équipe'
+    list: 'liste les rumeurs et leurs numéros'
+    remove: 'retire une rumeur'
+    review: 'ouvre les rumeurs à valider'
+    approve: 'accepte une rumeur'
+    reject: 'refuse une rumeur'
+  rp: 'affiche ou masque les passants, rien que pour toi'

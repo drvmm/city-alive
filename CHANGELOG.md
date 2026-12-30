@@ -2,6 +2,12 @@
 
 The release workflow publishes the section of a version as its release notes.
 
+## 1.2.0 (2026-12-29)
+
+- **`/city help`.** The commands explained in the chat, one page per topic (`/city help npc`, `path`, `zone`, `place`, `rumor`). Click a line to write the command in the chat. It only lists what you are allowed to use, and its texts are under `help` in `messages.yml`.
+- **Smaller speech bubbles.** The default `bubbles.size` goes from `0.8` to `0.3`, so they no longer hide the street when you stand next to someone.
+- An existing configuration keeps its own size. To get the new one, set `size: 0.3` under `bubbles` in `plugins/CityAlive/config.yml`, then run `/city reload`.
+
 ## 1.1.0 (2026-12-29)
 
 - **Smooth walking.** Townsfolk no longer stop for a split second between two steps, and they turn their head and body gradually.

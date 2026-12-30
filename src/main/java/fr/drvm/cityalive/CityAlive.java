@@ -2,6 +2,7 @@ package fr.drvm.cityalive;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 import java.util.Random;
 import java.util.random.RandomGenerator;
 
@@ -26,6 +27,7 @@ import fr.drvm.cityalive.shop.ItemNames;
 import fr.drvm.cityalive.shop.ShopWatcher;
 import fr.drvm.cityalive.skin.Wardrobe;
 import fr.drvm.cityalive.storage.Vault;
+import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.Tag;
@@ -92,9 +94,9 @@ public final class CityAlive extends JavaPlugin {
         dialogs = new RumorDialogs(this);
         getServer().getPluginManager().registerEvents(new CityListener(this), this);
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
-            new CityCommand(this).register(event.registrar());
-            new RumorCommand(this).register(event.registrar());
-            new RoleplayCommand(this).register(event.registrar());
+            Commands commands = event.registrar();
+            new CityCommand(this).register(commands,
+                    List.of(new RumorCommand(this).register(commands), new RoleplayCommand(this).register(commands)));
         });
         Bukkit.getScheduler().runTaskTimer(this, rumors::tidy, MINUTE, MINUTE);
         // Les mondes et les autres plugins sont prêts au premier tick.

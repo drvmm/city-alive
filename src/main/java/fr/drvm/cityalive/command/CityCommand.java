@@ -20,6 +20,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.drvm.cityalive.CityAlive;
 import fr.drvm.cityalive.city.Place;
 import fr.drvm.cityalive.city.Zone;
@@ -57,16 +58,18 @@ public final class CityCommand {
         this.plugin = plugin;
     }
 
-    public void register(Commands commands) {
-        commands.register(Commands.literal("cityalive")
+    /** @param others les autres commandes du plugin, pour l'aide */
+    public void register(Commands commands, List<LiteralCommandNode<CommandSourceStack>> others) {
+        LiteralArgumentBuilder<CommandSourceStack> city = Commands.literal("cityalive")
                 .requires(source -> source.getSender().hasPermission("cityalive.admin"))
                 .then(npc())
                 .then(path())
                 .then(zone())
                 .then(place())
                 .then(Commands.literal("stats").executes(this::stats))
-                .then(Commands.literal("reload").executes(this::reload))
-                .build(), "Prépare la ville et ses habitants", List.of("city"));
+                .then(Commands.literal("reload").executes(this::reload));
+        Help help = new Help(plugin, city.getArguments(), others);
+        commands.register(city.executes(help::summary).then(help.build()).build(), "Prépare la ville et ses habitants", List.of("city"));
     }
 
     // Habitants

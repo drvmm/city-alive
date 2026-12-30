@@ -59,7 +59,8 @@ bubbles:
   distance: 16
   # Largeur d'une ligne, en pixels de la police du jeu (une lettre en fait environ 6).
   line-width: 120
-  size: 0.8
+  # Taille de la bulle et de son texte, de 0.3 à 3.
+  size: 0.3
   background: '#F6ECD6'
   text: '#3A2A1C'
 

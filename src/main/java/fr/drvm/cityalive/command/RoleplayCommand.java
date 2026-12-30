@@ -1,8 +1,10 @@
 package fr.drvm.cityalive.command;
 
 import com.mojang.brigadier.Command;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.drvm.cityalive.CityAlive;
 import fr.drvm.cityalive.npc.Roleplay;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
 import io.papermc.paper.command.brigadier.Commands;
 import org.bukkit.entity.Player;
 
@@ -15,8 +17,8 @@ public final class RoleplayCommand {
         this.plugin = plugin;
     }
 
-    public void register(Commands commands) {
-        commands.register(Commands.literal("rp")
+    public LiteralCommandNode<CommandSourceStack> register(Commands commands) {
+        LiteralCommandNode<CommandSourceStack> command = Commands.literal("rp")
                 .requires(source -> source.getSender() instanceof Player player
                         && player.hasPermission(Roleplay.SEE) && player.hasPermission(Roleplay.CHOOSE))
                 .executes(context -> {
@@ -26,6 +28,8 @@ public final class RoleplayCommand {
                     plugin.messages().send(player, shown ? "rp.shown" : "rp.hidden");
                     return Command.SINGLE_SUCCESS;
                 })
-                .build(), "Affiche ou masque les passants");
+                .build();
+        commands.register(command, "Affiche ou masque les passants");
+        return command;
     }
 }

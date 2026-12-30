@@ -306,3 +306,51 @@ rp:
 reload:
   done: '<green>Settings reloaded.'
   failed: '<red>Nothing changed, a file contains an error: <white><error>'
+
+# /city help: what each command does
+
+help:
+  title: '<gray>Commands. Click one to write it in the chat.'
+  line: '<yellow><command></yellow> <gray><about>'
+  npc:
+    about: 'the townsfolk'
+    create: 'adds someone'
+    populate: 'adds several people, with random names'
+    remove: 'removes someone'
+    skin: 'gives them a SkinsRestorer skin'
+    here: 'posts them where you stand'
+    walk: 'lets them stroll'
+    home: 'gives them a home'
+    schedule: 'sends them to a place at a given time'
+    list: 'lists the townsfolk and their ids'
+  path:
+    about: 'the streets they walk'
+    record: 'draws the streets as you walk'
+    stop: 'saves what you drew'
+    undo: 'undoes the last change'
+    remove: 'removes the street you stand on'
+    weight: 'makes this street more or less busy, from 1 to 10'
+    show: 'shows or hides the streets nearby'
+  zone:
+    about: 'the areas where they appear'
+    add: 'creates an area between two corners'
+    height: 'limits the height of an area'
+    remove: 'removes an area'
+    list: 'lists the areas'
+  place:
+    about: 'the places used by homes and schedules'
+    add: 'saves a place where you stand'
+    remove: 'removes a place'
+    list: 'lists the places'
+  stats: 'active townsfolk, time spent per tick, linked plugins'
+  reload: 'reloads the files of the plugin'
+  rumor:
+    about: 'the rumors'
+    propose: 'suggests a rumor'
+    add: 'starts a rumor on behalf of the staff'
+    list: 'lists the rumors and their numbers'
+    remove: 'removes a rumor'
+    review: 'opens the rumors to review'
+    approve: 'accepts a rumor'
+    reject: 'rejects a rumor'
+  rp: 'shows or hides the townsfolk, for you only'

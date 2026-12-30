@@ -7,6 +7,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import fr.drvm.cityalive.CityAlive;
 import fr.drvm.cityalive.config.Messages;
 import fr.drvm.cityalive.rumor.Rumor;
@@ -26,8 +27,8 @@ public final class RumorCommand {
         this.plugin = plugin;
     }
 
-    public void register(Commands commands) {
-        commands.register(Commands.literal("rumor")
+    public LiteralCommandNode<CommandSourceStack> register(Commands commands) {
+        LiteralCommandNode<CommandSourceStack> command = Commands.literal("rumor")
                 .requires(source -> plugin.rumors().welcomes(source.getSender()) || isStaff(source.getSender()))
                 .executes(context -> open(context.getSource().getSender()))
                 .then(Commands.literal("propose")
@@ -60,7 +61,9 @@ public final class RumorCommand {
                                 .then(Commands.argument("reason", StringArgumentType.greedyString())
                                         .executes(context -> with(context, (sender, rumor) ->
                                                 reject(sender, rumor, StringArgumentType.getString(context, "reason")))))))
-                .build(), "Les rumeurs de la ville");
+                .build();
+        commands.register(command, "Les rumeurs de la ville");
+        return command;
     }
 
     private static boolean isStaff(CommandSender sender) {

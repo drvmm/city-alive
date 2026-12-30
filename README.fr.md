@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/badges/version.svg" height="30" alt="Version 1.1.0">
+  <img src="docs/assets/badges/version.svg" height="30" alt="Version 1.2.0">
   <img src="docs/assets/badges/minecraft.svg" height="30" alt="Minecraft 26.3">
   <img src="docs/assets/badges/paper.svg" height="30" alt="Serveur Paper">
   <img src="docs/assets/badges/java.svg" height="30" alt="Java 25 ou plus">

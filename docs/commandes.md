@@ -6,6 +6,7 @@
 
 | Commande | Effet |
 |---|---|
+| `/city help` | Les commandes que tu peux utiliser, expliquées dans le chat. `/city help npc` détaille celles des passants, de même pour `path`, `zone`, `place` et `rumor`. |
 | `/city stats` | Passants actifs, temps pris par tick, plugins reliés. |
 | `/city reload` | Relit la configuration, les textes, les passants et les zones. |
 | `/city path record` · `stop` · `undo` · `remove` · `weight <1-10>` · `show` | [Tracer les rues](passants.md#tracer-les-rues) |

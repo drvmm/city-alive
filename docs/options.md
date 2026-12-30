@@ -46,7 +46,7 @@ Tout se règle dans `plugins/CityAlive/config.yml`. Ensuite, `/city reload` appl
 | `position` | `side` | Bulle à côté du passant, ou `above` : au-dessus de sa tête. |
 | `distance` | `16` | Jusqu'où on voit les bulles, en blocs. |
 | `line-width` | `120` | Largeur d'une ligne, en pixels. Une lettre en fait environ 6. |
-| `size` | `0.8` | Taille du texte. |
+| `size` | `0.3` | Taille de la bulle et de son texte, de `0.3` à `3`. |
 | `background` | `#F6ECD6` | Couleur de la bulle. |
 | `text` | `#3A2A1C` | Couleur du texte. |
 

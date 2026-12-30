@@ -30,7 +30,8 @@ class MessagesTest {
 
     /** Une clé écrite dans le code, à l'endroit où un texte est demandé. */
     private static final Pattern USED = Pattern.compile(
-            "\"((?:speech|shops|propose|rumor|origin|review|letter|npc|path|zone|place|stats|reload)\\.[a-z.-]*[a-z])\"");
+            "\"((?:speech|shops|propose|rumor|origin|review|letter|npc|path|zone|place|stats|rp|help|reload)\\.[a-z.-]*[a-z])\"");
+    private static final Pattern LITERAL = Pattern.compile("Commands\\.literal\\(\"([a-z]+)\"\\)");
     private static final Pattern TAG = Pattern.compile("<([a-z]+)>");
 
     private final YamlConfiguration french = read("fr");
@@ -87,6 +88,21 @@ class MessagesTest {
         assertTrue(used.size() > 60, "trop peu de clés trouvées : " + used);
         used.removeIf(french::contains);
         assertEquals(Set.of(), used);
+    }
+
+    /** /city help se lit dans l'arbre des commandes : il ne lui manque que les textes. */
+    @Test
+    void theHelpDescribesEveryCommand() throws IOException {
+        Set<String> described = new TreeSet<>(Set.of("cityalive", "help"));
+        for (String key : Objects.requireNonNull(french.getConfigurationSection("help")).getKeys(true)) {
+            described.add(key.substring(key.lastIndexOf('.') + 1));
+        }
+        for (String command : List.of("CityCommand", "RumorCommand", "RoleplayCommand")) {
+            String code = Files.readString(Path.of("src/main/java/fr/drvm/cityalive/command", command + ".java"));
+            for (Matcher literal = LITERAL.matcher(code); literal.find(); ) {
+                assertTrue(described.contains(literal.group(1)), literal.group(1));
+            }
+        }
     }
 
     @Test
